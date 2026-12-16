@@ -140,7 +140,7 @@ public class TimescaleDbSink : IReportingSink
         {
             var nodeInfo = _context!.GetNodeInfo();
             var testInfo = _context.TestInfo;
-            var startTime = DateTime.UtcNow;
+            var startTime = DateTimeOffset.UtcNow;
 
             if (!nodeInfo.NodeType.IsAgent)
             {
@@ -193,7 +193,7 @@ public class TimescaleDbSink : IReportingSink
     /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task SaveRealtimeStats(ScenarioStats[] stats)
     {
-        var currentTime = DateTime.UtcNow;
+        var currentTime = DateTimeOffset.UtcNow;
 
         var points = stats.Select(AddGlobalInfoStep)
             .SelectMany(step => MapStepToDbRecord(step, currentTime, OperationType.Bombing))
@@ -210,7 +210,7 @@ public class TimescaleDbSink : IReportingSink
     /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task SaveRealtimeMetrics(MetricStats metrics)
     {
-        var points = MapMetricToDbRecord(metrics, DateTime.UtcNow, OperationType.Bombing);
+        var points = MapMetricToDbRecord(metrics, DateTimeOffset.UtcNow, OperationType.Bombing);
         
         await using var connection = await _dataSource!.OpenConnectionAsync();
         await connection.BulkInsertAsync(TableNames.MetricsTable, points);
@@ -226,7 +226,7 @@ public class TimescaleDbSink : IReportingSink
         if (thresholds.Length == 0)
             return;
 
-        var points = MapThresholdStatsToDbRecords(thresholds, DateTime.UtcNow, OperationType.Bombing);
+        var points = MapThresholdStatsToDbRecords(thresholds, DateTimeOffset.UtcNow, OperationType.Bombing);
 
         await using var connection = await _dataSource!.OpenConnectionAsync();
         await connection.BulkInsertAsync(TableNames.ThresholdsTable, points);
@@ -240,7 +240,7 @@ public class TimescaleDbSink : IReportingSink
     /// <returns>A task that represents the asynchronous operation.</returns>
     public async Task SaveFinalStats(NodeStats stats)
     {
-        var currentTime = DateTime.UtcNow;
+        var currentTime = DateTimeOffset.UtcNow;
         var operation = OperationType.Complete;
         var testInfo = _context!.TestInfo;
 
@@ -310,7 +310,7 @@ public class TimescaleDbSink : IReportingSink
         return scnStats;
     }
 
-    private MetricDbRecord[] MapMetricToDbRecord(MetricStats stats, DateTime currentTime, OperationType operationType)
+    private MetricDbRecord[] MapMetricToDbRecord(MetricStats stats, DateTimeOffset currentTime, OperationType operationType)
     {
         var testInfo = _context!.TestInfo;
 
@@ -343,7 +343,7 @@ public class TimescaleDbSink : IReportingSink
         return counters.Concat(gauges).ToArray();
     }
 
-    private StepStatsDbRecord[] MapStepToDbRecord(ScenarioStats scnStats, DateTime currentTime, OperationType currentOperation)
+    private StepStatsDbRecord[] MapStepToDbRecord(ScenarioStats scnStats, DateTimeOffset currentTime, OperationType currentOperation)
     {
         var testInfo = _context!.TestInfo;
         
@@ -528,7 +528,7 @@ public class TimescaleDbSink : IReportingSink
             .ToArray();
     }
 
-    private ThresholdStatsDbRecord[] MapThresholdStatsToDbRecords(ThresholdStats[] thresholds, DateTime currentTime, OperationType currentOperation)
+    private ThresholdStatsDbRecord[] MapThresholdStatsToDbRecords(ThresholdStats[] thresholds, DateTimeOffset currentTime, OperationType currentOperation)
     {
         var sessionId = _context!.TestInfo.SessionId;
 
@@ -547,7 +547,7 @@ public class TimescaleDbSink : IReportingSink
             .ToArray();
     }
 
-    private ThresholdStatsDbRecord[] MapThresholdResultsToDbRecords(ThresholdResult[] thresholds, TimeSpan duration, DateTime currentTime)
+    private ThresholdStatsDbRecord[] MapThresholdResultsToDbRecords(ThresholdResult[] thresholds, TimeSpan duration, DateTimeOffset currentTime)
     {
         var sessionId = _context!.TestInfo.SessionId;
 
