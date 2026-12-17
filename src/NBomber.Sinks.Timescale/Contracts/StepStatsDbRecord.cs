@@ -6,7 +6,7 @@ namespace NBomber.Sinks.Timescale.Contracts;
 
 internal class StepStatsDbRecord
 {
-    [Column(ColumnNames.Time)] public DateTime Time { get; set; }
+    [Column(ColumnNames.Time)] public DateTimeOffset Time { get; set; }
     [Column(ColumnNames.ScenarioTimestamp)] public TimeSpan ScenarioTimestamp { get; set; }
     [Column(ColumnNames.SessionId)] public string SessionId { get; set; } = "";
     [Column(ColumnNames.CurrentOperation)] public OperationType CurrentOperation { get; set; }

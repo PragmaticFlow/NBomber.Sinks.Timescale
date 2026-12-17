@@ -9,8 +9,8 @@ namespace NBomber.Sinks.Timescale.Contracts;
 [Table(TableNames.SessionsTable)]
 internal class SessionInfoDbRecord
 {
-    [Column(ColumnNames.Time)] public DateTime Time { get; set; }
-    [Column(ColumnNames.LastUpdatedTime)] public DateTime LastUpdatedTime { get; set; }
+    [Column(ColumnNames.Time)] public DateTimeOffset Time { get; set; }
+    [Column(ColumnNames.LastUpdatedTime)] public DateTimeOffset LastUpdatedTime { get; set; }
     [Column(ColumnNames.SessionId)] public string SessionId { get; set; } = "";
     [Column(ColumnNames.ProjectId)] public string ProjectId { get; set; } = "";
     [Column(ColumnNames.CurrentOperation)] public OperationType CurrentOperation { get; set; }

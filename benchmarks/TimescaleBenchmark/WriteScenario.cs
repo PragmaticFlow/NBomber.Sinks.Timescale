@@ -22,7 +22,7 @@ public class WriteScenario
             {
                 await using var connection = new NpgsqlConnection(connectionString);
             
-                var curTime = DateTime.UtcNow; 
+                var curTime = DateTimeOffset.UtcNow; 
             
                 fakeStepPoint.Time = curTime;
                 fakeStepPoint.ScenarioTimestamp = TimeSpan.Zero;

@@ -8,6 +8,6 @@ internal class TagKeyDbRecord
 {
     [Column(ColumnNames.TagKey)] public string Key { get; set; } = string.Empty;
     [Column(ColumnNames.TagValues)] public string[] Values { get; set; } = [];
-    [Column(ColumnNames.Created)] public DateTime Created { get; set; }
-    [Column(ColumnNames.LastUpdated)] public DateTime LastUpdated { get; set; }
+    [Column(ColumnNames.Created)] public DateTimeOffset Created { get; set; }
+    [Column(ColumnNames.LastUpdated)] public DateTimeOffset LastUpdated { get; set; }
 }
